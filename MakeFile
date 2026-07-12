@@ -1,0 +1,29 @@
+# ================================================================
+#  Makefile — Enterprise Firewall Simulation
+#  make       → build ./firewall
+#  make run   → build and run
+#  make clean → remove binary and logs
+# ================================================================
+
+CXX     = g++
+CXXFLAGS= -Wall -Wextra -O2 -std=c++17 -Iinclude
+SRC     = src/main.cpp
+TARGET  = firewall
+
+all: logs $(TARGET)
+
+logs:
+	mkdir -p logs
+
+$(TARGET): $(SRC)
+	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)
+	@echo "Build successful → ./$(TARGET)"
+
+run: all
+	./$(TARGET)
+
+clean:
+	rm -f $(TARGET)
+	rm -rf logs
+
+.PHONY: all run clean logs
